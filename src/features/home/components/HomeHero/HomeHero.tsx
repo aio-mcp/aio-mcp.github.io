@@ -6,6 +6,7 @@ import { BrandMark } from "@/components/ui/BrandMark";
 import { buttonClassName } from "@/components/ui/Button";
 import { PluginMark } from "@/components/ui/PluginMark";
 import { selectFeaturedPlugins } from "../../featured-plugins";
+import { QuickStart } from "../QuickStart";
 import styles from "./HomeHero.module.css";
 
 /** Props for the home hero section. */
@@ -70,6 +71,8 @@ export function HomeHero({ plugins, stats }: HomeHeroProps) {
               Read the docs
             </Link>
           </div>
+
+          <QuickStart />
 
           <p className={styles.note}>
             <span>{statLine}</span>
