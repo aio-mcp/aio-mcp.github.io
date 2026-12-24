@@ -1,0 +1,1 @@
+export { CatalogueProvider } from "./CatalogueProvider";

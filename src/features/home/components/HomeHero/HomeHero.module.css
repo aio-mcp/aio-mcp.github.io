@@ -1,0 +1,332 @@
+.hero {
+  position: relative;
+  overflow: hidden;
+  padding-block: clamp(3.25rem, 6.5vw, 5.5rem) clamp(3rem, 6vw, 4.75rem);
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 82% 18%, rgba(243, 182, 75, 0.16), transparent 24rem),
+    radial-gradient(circle at 8% 82%, rgba(31, 184, 156, 0.14), transparent 27rem);
+  pointer-events: none;
+}
+
+.heroGrid {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1.02fr) minmax(0, 0.98fr);
+  gap: clamp(2.25rem, 5vw, 4.25rem);
+  align-items: center;
+}
+
+.copy {
+  min-width: 0;
+}
+
+.title {
+  max-width: 11ch;
+  font-size: clamp(3.1rem, 6.5vw, 5.6rem);
+  line-height: 0.92;
+  letter-spacing: -0.058em;
+}
+
+.titleAccent {
+  color: var(--brand);
+  font-family: var(--font-editorial);
+  font-style: italic;
+  font-weight: 500;
+  letter-spacing: -0.04em;
+}
+
+.lede {
+  max-width: 37rem;
+  margin-top: 1.5rem;
+  color: var(--ink-soft);
+  font-size: clamp(1rem, 1.5vw, 1.12rem);
+  line-height: 1.75;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.9rem;
+}
+
+.note {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 0.75rem;
+  margin-top: 1.35rem;
+  color: var(--muted);
+  font-size: 0.8rem;
+  line-height: 1.5;
+}
+
+.noteDot {
+  width: 4px;
+  height: 4px;
+  margin-top: 0.55rem;
+  border-radius: 50%;
+  background: var(--line-strong);
+}
+
+/* Lightweight ecosystem map: AIO MCP at the centre with the three pillars */
+.visual {
+  position: relative;
+  min-width: 0;
+  padding: clamp(0.9rem, 2vw, 1.6rem);
+  isolation: isolate;
+}
+
+.visual::before {
+  content: "";
+  position: absolute;
+  inset: 8% 3% 4% 7%;
+  z-index: -2;
+  border-radius: 48%;
+  background: radial-gradient(circle, rgba(31, 184, 156, 0.18), transparent 68%);
+  filter: blur(26px);
+}
+
+.orbit {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border: 1px dashed rgba(15, 118, 110, 0.22);
+  border-radius: 50%;
+  animation: orbit 110s linear infinite;
+}
+
+.orbit::after {
+  content: "";
+  position: absolute;
+  top: 13%;
+  right: 9%;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--sun);
+  box-shadow: 0 0 0 6px rgba(243, 182, 75, 0.18);
+}
+
+.orbitInner {
+  position: absolute;
+  inset: 13%;
+  z-index: -1;
+  border: 1px solid rgba(18, 33, 29, 0.08);
+  border-radius: 50%;
+}
+
+.panel {
+  position: relative;
+  padding: clamp(1rem, 2vw, 1.35rem);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-xl);
+  background:
+    radial-gradient(circle at 92% 0%, rgba(243, 182, 75, 0.13), transparent 15rem),
+    radial-gradient(circle at 4% 100%, rgba(31, 184, 156, 0.12), transparent 17rem),
+    rgba(255, 254, 250, 0.92);
+  box-shadow: var(--shadow-md);
+  backdrop-filter: blur(10px);
+}
+
+.panelHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding-bottom: 0.95rem;
+  border-bottom: 1px solid rgba(18, 33, 29, 0.08);
+}
+
+.brandGroup {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+}
+
+.brandMark {
+  width: 40px;
+  height: 40px;
+  flex: 0 0 auto;
+}
+
+.brandText {
+  display: flex;
+  flex-direction: column;
+  gap: 0.08rem;
+}
+
+.brandName {
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: 1.02rem;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+
+.brandSub {
+  color: var(--muted);
+  font-size: 0.72rem;
+}
+
+.pill {
+  padding: 0.3rem 0.6rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-pill);
+  background: var(--surface-strong);
+  color: var(--ink-soft);
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.foundation {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.42rem;
+  margin-top: 0.9rem;
+}
+
+.foundationLabel {
+  width: 100%;
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.foundationChip {
+  padding: 0.26rem 0.55rem;
+  border-radius: 8px;
+  background: var(--paper-deep);
+  color: var(--ink-soft);
+  font-size: 0.72rem;
+  font-weight: 600;
+}
+
+.pillars {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  margin-top: 0.85rem;
+}
+
+.pillar {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.7rem 0.75rem;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--surface-strong);
+  box-shadow: var(--shadow-sm);
+}
+
+.pillarText {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 0.08rem;
+  min-width: 0;
+}
+
+.pillarName {
+  color: var(--ink);
+  font-size: 0.88rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+}
+
+.pillarValue {
+  color: var(--muted);
+  font-size: 0.74rem;
+  line-height: 1.4;
+}
+
+.pillarMeta {
+  flex: 0 0 auto;
+  color: var(--brand-strong);
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  font-weight: 600;
+  line-height: 1.35;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.skeletonRow {
+  height: 66px;
+  border: 1px dashed var(--line-strong);
+  border-radius: 16px;
+  background: rgba(246, 244, 237, 0.6);
+}
+
+@keyframes orbit {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Below the desktop split, centre the hero copy above the ecosystem map. */
+@media (max-width: 1020px) {
+  .heroGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .copy {
+    max-width: 46rem;
+    margin-inline: auto;
+    text-align: center;
+  }
+
+  .title {
+    max-width: 14ch;
+    margin-inline: auto;
+  }
+
+  .lede {
+    margin-inline: auto;
+  }
+
+  .actions {
+    justify-content: center;
+  }
+
+  .note {
+    justify-content: center;
+  }
+
+  .visual {
+    width: min(100%, 620px);
+    margin-inline: auto;
+  }
+}
+
+@media (max-width: 560px) {
+  .actions a {
+    width: 100%;
+  }
+
+  .pillar {
+    align-items: flex-start;
+    flex-wrap: wrap;
+  }
+
+  .pillarMeta {
+    width: 100%;
+    padding-left: 3.25rem;
+    text-align: left;
+  }
+}

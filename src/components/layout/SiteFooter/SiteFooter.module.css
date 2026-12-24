@@ -1,0 +1,134 @@
+.footer {
+  position: relative;
+  overflow: hidden;
+  margin-top: auto;
+  background:
+    radial-gradient(circle at 12% 0%, rgba(31, 184, 156, 0.2), transparent 28rem),
+    radial-gradient(circle at 92% 110%, rgba(243, 182, 75, 0.15), transparent 24rem), var(--night);
+  color: var(--on-dark);
+}
+
+.footer::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.12) 1px, transparent 1px);
+  background-size: 26px 26px;
+  opacity: 0.28;
+  pointer-events: none;
+}
+
+.inner {
+  position: relative;
+  padding-block: clamp(3.25rem, 7vw, 5rem) 1.6rem;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) repeat(3, minmax(0, 0.75fr));
+  gap: clamp(2rem, 5vw, 4rem);
+}
+
+.brandBlock {
+  max-width: 24rem;
+}
+
+.brandLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  color: var(--on-dark);
+}
+
+.brandMark {
+  width: 42px;
+  height: 42px;
+}
+
+.brandName {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+
+.blurb {
+  margin-top: 1rem;
+  color: var(--on-dark-muted);
+  font-size: 0.93rem;
+  line-height: 1.7;
+}
+
+.orgLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin-top: 1.25rem;
+  color: var(--on-dark);
+  font-size: 0.86rem;
+  font-weight: 700;
+}
+
+.orgLink:hover {
+  color: var(--brand-bright);
+}
+
+.columnTitle {
+  color: var(--on-dark);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+
+.linkList {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  margin-top: 1.15rem;
+  list-style: none;
+}
+
+.link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  color: var(--on-dark-muted);
+  font-size: 0.9rem;
+  line-height: 1.4;
+  transition: color 150ms ease;
+}
+
+.link:hover {
+  color: var(--on-dark);
+}
+
+.bottom {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.8rem 1.5rem;
+  margin-top: clamp(2.75rem, 6vw, 4rem);
+  padding-top: 1.4rem;
+  border-top: 1px solid var(--night-line);
+  color: var(--on-dark-muted);
+  font-size: 0.8rem;
+}
+
+@media (max-width: 900px) {
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .brandBlock {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 560px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}

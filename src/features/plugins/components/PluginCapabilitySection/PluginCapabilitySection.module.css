@@ -1,0 +1,93 @@
+.codeGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
+  gap: 0.6rem;
+  list-style: none;
+}
+
+.codeItem {
+  padding: 0.65rem 0.8rem;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.subSection {
+  margin-top: 1.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--line);
+}
+
+.subTitle {
+  margin-bottom: 0.75rem;
+  font-size: 0.98rem;
+  letter-spacing: -0.02em;
+}
+
+.contributionList {
+  display: flex;
+  flex-direction: column;
+  list-style: none;
+}
+
+.contributionRow {
+  display: grid;
+  grid-template-columns: 155px minmax(0, 1fr);
+  gap: 0.75rem;
+  align-items: start;
+  padding: 0.65rem 0;
+  border-bottom: 1px dashed var(--line);
+}
+
+.contributionRow:last-child {
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+
+.contributionLabel {
+  padding-top: 0.16rem;
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+
+.contributionValues {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.microChip {
+  padding: 0.22rem 0.5rem;
+  border-radius: 8px;
+  background: var(--paper-deep);
+  color: var(--ink-soft);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  overflow-wrap: anywhere;
+}
+
+.emptyNote {
+  padding: 0.9rem 1rem;
+  border: 1px dashed var(--line-strong);
+  border-radius: 12px;
+  background: var(--paper);
+  color: var(--muted);
+  font-size: 0.88rem;
+  line-height: 1.55;
+}
+
+@media (max-width: 560px) {
+  .contributionRow {
+    grid-template-columns: 1fr;
+    gap: 0.35rem;
+  }
+}

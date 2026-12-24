@@ -1,0 +1,1 @@
+export { PluginCapabilitySection } from "./PluginCapabilitySection";

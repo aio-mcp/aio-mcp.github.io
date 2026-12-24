@@ -1,0 +1,57 @@
+.glanceList {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+}
+
+.glanceRow {
+  display: grid;
+  grid-template-columns: 104px minmax(0, 1fr);
+  gap: 0.65rem;
+  padding: 0.62rem 0;
+  border-bottom: 1px solid rgba(18, 33, 29, 0.07);
+  font-size: 0.82rem;
+}
+
+.glanceRow:last-child {
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+
+.glanceLabel {
+  margin: 0;
+  padding-top: 0.1rem;
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.glanceValue {
+  min-width: 0;
+  margin: 0;
+  color: var(--ink);
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.glanceValue code {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 500;
+}
+
+.glanceLink {
+  color: var(--brand-strong);
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  overflow-wrap: anywhere;
+}
+
+.glanceLink:hover {
+  color: var(--ink);
+}

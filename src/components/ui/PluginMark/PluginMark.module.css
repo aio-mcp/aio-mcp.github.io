@@ -1,0 +1,71 @@
+.mark {
+  --mark-hue: 170;
+  position: relative;
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border: 1px solid rgba(18, 33, 29, 0.1);
+  border-radius: 28%;
+  background:
+    radial-gradient(circle at 25% 20%, rgba(255, 255, 255, 0.34), transparent 44%),
+    linear-gradient(145deg, hsl(var(--mark-hue) 56% 44%), hsl(calc(var(--mark-hue) + 38) 58% 30%));
+  color: #fff;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.2),
+    0 8px 20px rgba(13, 31, 28, 0.16);
+}
+
+.sm {
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+}
+
+.md {
+  width: 52px;
+  height: 52px;
+  border-radius: 16px;
+}
+
+.lg {
+  width: 72px;
+  height: 72px;
+  border-radius: 22px;
+}
+
+.xl {
+  width: 96px;
+  height: 96px;
+  border-radius: 28px;
+}
+
+.image {
+  width: 100%;
+  height: 100%;
+  padding: 14%;
+  object-fit: contain;
+  background: rgba(255, 255, 255, 0.94);
+}
+
+.initials {
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  line-height: 1;
+  user-select: none;
+}
+
+.sm .initials {
+  font-size: 0.75rem;
+}
+
+.lg .initials {
+  font-size: 1.3rem;
+}
+
+.xl .initials {
+  font-size: 1.75rem;
+}

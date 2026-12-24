@@ -1,0 +1,1 @@
+export { PluginPermissionsCard } from "./PluginPermissionsCard";

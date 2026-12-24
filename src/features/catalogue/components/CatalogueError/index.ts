@@ -1,0 +1,1 @@
+export { CatalogueError } from "./CatalogueError";

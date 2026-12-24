@@ -1,0 +1,9 @@
+node_modules
+dist
+coverage
+reports
+package-lock.json
+public/data
+.agents
+.DS_Store
+*.local

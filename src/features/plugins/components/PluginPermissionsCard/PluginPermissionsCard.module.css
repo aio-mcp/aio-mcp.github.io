@@ -1,0 +1,69 @@
+.permissionList {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  list-style: none;
+}
+
+.permissionItem {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+}
+
+.permissionIcon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  flex: 0 0 auto;
+  border-radius: 9px;
+  background: var(--paper-deep);
+  color: var(--ink-soft);
+}
+
+.permissionIconSensitive {
+  background: var(--sun-soft);
+  color: #8a5a0b;
+}
+
+.permissionBody {
+  min-width: 0;
+}
+
+.permissionName {
+  display: block;
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.permissionText {
+  display: block;
+  margin-top: 0.12rem;
+  color: var(--muted);
+  font-size: 0.8rem;
+  line-height: 1.5;
+}
+
+.permissionFootnote {
+  margin-top: 0.9rem;
+  padding-top: 0.85rem;
+  border-top: 1px solid rgba(18, 33, 29, 0.07);
+  color: var(--muted);
+  font-size: 0.78rem;
+  line-height: 1.55;
+}
+
+.emptyNote {
+  padding: 0.9rem 1rem;
+  border: 1px dashed var(--line-strong);
+  border-radius: 12px;
+  background: var(--paper);
+  color: var(--muted);
+  font-size: 0.88rem;
+  line-height: 1.55;
+}

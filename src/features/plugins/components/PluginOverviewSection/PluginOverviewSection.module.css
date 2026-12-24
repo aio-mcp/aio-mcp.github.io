@@ -1,0 +1,30 @@
+.paragraph {
+  color: var(--ink-soft);
+  font-size: 0.96rem;
+  line-height: 1.78;
+}
+
+.readmeNote {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem 1.1rem;
+  margin-top: 1rem;
+  color: var(--muted);
+  font-size: 0.78rem;
+}
+
+.inlineLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  color: var(--brand-strong);
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+.inlineLink:hover {
+  color: var(--ink);
+}

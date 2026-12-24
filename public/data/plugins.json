@@ -1,0 +1,1041 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-23T23:57:58.822Z",
+  "source": {
+    "organization": "aio-mcp",
+    "repositoryCount": 8,
+    "pluginCount": 9,
+    "excludedRepositories": [
+      "aio-mcp/core"
+    ]
+  },
+  "plugins": [
+    {
+      "id": "aio.code-intelligence",
+      "slug": "code-intelligence",
+      "name": "AIO Code Intelligence",
+      "description": "Authoritative coding interface and language/framework infrastructure for AIO Code Intelligence: tokenisation, grammar AST, symbol search/read/context, targeted editing, project technology-stack profiling, framework knowledge/capability SDK and LLM plugin-authoring guidance.",
+      "version": "1.3.1",
+      "publisher": "aio-plugins",
+      "sdkVersion": "1.0.0",
+      "entryAssembly": "AioMcp.Plugins.CodeIntelligence.dll",
+      "entryType": "AioMcp.Plugins.CodeIntelligence.CodeIntelligencePlugin",
+      "lastUpdated": "2026-12-23T18:12:06Z",
+      "docsUrl": "https://aio-mcp.github.io/code-intelligence/",
+      "iconUrl": null,
+      "readme": {
+        "url": "https://raw.githubusercontent.com/aio-mcp/code-intelligence/6362b3432783793902c62cd89b84ee346e773b1b/README.md",
+        "excerpt": "AIO Code Intelligence is an AIO MCP plugin that exposes non-allocating lexical tokenisation of project source files to the model and provides a small SDK for language plugins to describe their syntax. The tokeniser lives inside the plugin and stays hidden from plugin authors. Language support is contributed through the public SDK by registering keywords, string delimiters, custom string readers, line comments and block comments."
+      },
+      "repository": {
+        "owner": "aio-mcp",
+        "name": "code-intelligence",
+        "fullName": "aio-mcp/code-intelligence",
+        "url": "https://github.com/aio-mcp/code-intelligence",
+        "defaultBranch": "main",
+        "manifestPath": "modules/AioPlugin/Source/aio.plugin.json",
+        "subdirectory": "modules/AioPlugin/Source",
+        "commitSha": "6362b3432783793902c62cd89b84ee346e773b1b",
+        "updatedAt": "2026-12-22T15:55:32Z",
+        "archived": false,
+        "license": null,
+        "homepage": null
+      },
+      "installation": {
+        "command": "aio-mcp install github:aio-mcp/code-intelligence@6362b3432783793902c62cd89b84ee346e773b1b#modules/AioPlugin/Source --grant --trust",
+        "source": "github:aio-mcp/code-intelligence",
+        "owner": "aio-mcp",
+        "repository": "code-intelligence",
+        "ref": "6362b3432783793902c62cd89b84ee346e773b1b",
+        "refName": "main",
+        "manifestPath": "modules/AioPlugin/Source/aio.plugin.json",
+        "subdirectory": "modules/AioPlugin/Source",
+        "flags": [
+          "--grant",
+          "--trust"
+        ],
+        "grantsPermissions": true,
+        "trustsSkills": true,
+        "notes": [
+          "Review the plugin manifest and source repository before installing.",
+          "The #modules/AioPlugin/Source fragment selects this plugin inside the repository.",
+          "--grant grants every permission declared in the manifest.",
+          "--trust marks the plugin and its skills as trusted."
+        ]
+      },
+      "categories": [
+        "codeintelligence",
+        "codeintelligence.plugin-authoring"
+      ],
+      "tags": [
+        "mcp",
+        "mcp-tools",
+        "skill-development",
+        "skill-library",
+        "skill-management",
+        "skills"
+      ],
+      "skills": [
+        "codeintelligence-framework-authoring",
+        "codeintelligence-plugin-authoring"
+      ],
+      "capabilities": [
+        "codeintelligence.code.edit",
+        "codeintelligence.file.tokens",
+        "codeintelligence.framework.knowledge",
+        "codeintelligence.plugin.authoring",
+        "codeintelligence.symbol.context",
+        "codeintelligence.symbol.read",
+        "codeintelligence.symbol.search"
+      ],
+      "tools": [],
+      "fileTypes": [],
+      "fileHandlers": [],
+      "enrichers": [],
+      "contextProviders": [],
+      "resources": [],
+      "dependencies": [],
+      "permissions": [
+        "FileSystemRead",
+        "FileSystemWrite"
+      ]
+    },
+    {
+      "id": "aio.code-intelligence.csharp",
+      "slug": "code-intelligence.csharp",
+      "name": "AIO Code Intelligence — C#",
+      "description": "C# language support and engineering skills for AIO Code Intelligence: syntax rules, grammar, symbols, edits, project inspection, structured build diagnostics and focused C# engineering guidance.",
+      "version": "1.2.0",
+      "publisher": "aio-plugins",
+      "sdkVersion": "1.0.0",
+      "entryAssembly": "AioMcp.Plugins.CodeIntelligence.CSharp.dll",
+      "entryType": "AioMcp.Plugins.CodeIntelligence.CSharp.CSharpPlugin",
+      "lastUpdated": "2026-12-23T17:57:09Z",
+      "docsUrl": "https://aio-mcp.github.io/codeintelligence-csharp/",
+      "iconUrl": null,
+      "readme": {
+        "url": "https://raw.githubusercontent.com/aio-mcp/codeintelligence-csharp/fa3f869ab2a98fac10be1200e85d6154a766e0a6/README.md",
+        "excerpt": "AIO Code Intelligence — C# is the C# language module for the AIO Code Intelligence plugin. It implements the public AioMcp.Plugins.CodeIntelligence.Sdk contracts: ISyntaxContributor — registers C# keywords, built-in type keywords, strings and comments. IGrammarContributor — registers a declarative C# grammar producing AST nodes with semantic AstNodeType values. IFileExtensionHandler — advertises .cs and .csx support."
+      },
+      "repository": {
+        "owner": "aio-mcp",
+        "name": "codeintelligence-csharp",
+        "fullName": "aio-mcp/codeintelligence-csharp",
+        "url": "https://github.com/aio-mcp/codeintelligence-csharp",
+        "defaultBranch": "main",
+        "manifestPath": "aio.plugin.json",
+        "subdirectory": null,
+        "commitSha": "fa3f869ab2a98fac10be1200e85d6154a766e0a6",
+        "updatedAt": "2026-12-22T18:15:25Z",
+        "archived": false,
+        "license": null,
+        "homepage": null
+      },
+      "installation": {
+        "command": "aio-mcp install github:aio-mcp/codeintelligence-csharp@fa3f869ab2a98fac10be1200e85d6154a766e0a6 --grant --trust",
+        "source": "github:aio-mcp/codeintelligence-csharp",
+        "owner": "aio-mcp",
+        "repository": "codeintelligence-csharp",
+        "ref": "fa3f869ab2a98fac10be1200e85d6154a766e0a6",
+        "refName": "main",
+        "manifestPath": "aio.plugin.json",
+        "subdirectory": null,
+        "flags": [
+          "--grant",
+          "--trust"
+        ],
+        "grantsPermissions": true,
+        "trustsSkills": true,
+        "notes": [
+          "Review the plugin manifest and source repository before installing.",
+          "--grant grants every permission declared in the manifest.",
+          "--trust marks the plugin and its skills as trusted."
+        ]
+      },
+      "categories": [
+        "software.csharp-engineering"
+      ],
+      "tags": [],
+      "skills": [
+        "csharp-api-design",
+        "csharp-architecture",
+        "csharp-async",
+        "csharp-build-and-ci",
+        "csharp-code-quality",
+        "csharp-concurrency",
+        "csharp-dependency-injection",
+        "csharp-dry",
+        "csharp-engineering",
+        "csharp-errors-and-resources",
+        "csharp-kiss",
+        "csharp-language-and-types",
+        "csharp-linq-and-collections",
+        "csharp-memory-management",
+        "csharp-performance",
+        "csharp-project-structure",
+        "csharp-security",
+        "csharp-solid",
+        "csharp-static-analysis",
+        "csharp-technical-debt",
+        "csharp-unit-testing",
+        "csharp-yagni"
+      ],
+      "capabilities": [
+        "codeintelligence.csharp.diagnostics",
+        "codeintelligence.csharp.project.inspect"
+      ],
+      "tools": [],
+      "fileTypes": [],
+      "fileHandlers": [],
+      "enrichers": [],
+      "contextProviders": [],
+      "resources": [],
+      "dependencies": [
+        {
+          "id": "aio.code-intelligence",
+          "version": ">=1.1.0",
+          "optional": false
+        }
+      ],
+      "permissions": [
+        "FileSystemRead",
+        "ProcessExecution"
+      ]
+    },
+    {
+      "id": "aio.code-intelligence.python",
+      "slug": "code-intelligence.python",
+      "name": "AIO Code Intelligence — Python",
+      "description": "Python language support and engineering skills for AIO Code Intelligence: syntax rules, grammar, symbols, edits, project inspection, structured diagnostics and focused Python engineering guidance.",
+      "version": "1.0.0",
+      "publisher": "aio-plugins",
+      "sdkVersion": "1.0.0",
+      "entryAssembly": "AioMcp.Plugins.CodeIntelligence.Python.dll",
+      "entryType": "AioMcp.Plugins.CodeIntelligence.Python.PythonPlugin",
+      "lastUpdated": "2026-12-23T17:57:13Z",
+      "docsUrl": "https://aio-mcp.github.io/codeintelligence-python/",
+      "iconUrl": null,
+      "readme": {
+        "url": "https://raw.githubusercontent.com/aio-mcp/codeintelligence-python/0c888cf89055201cca079b58ae2d0e56602951b0/README.md",
+        "excerpt": "AIO Code Intelligence — Python is the Python language module for the AIO Code Intelligence plugin. It implements the public AioMcp.Plugins.CodeIntelligence.Sdk contracts and plugs into the existing Code Intelligence tokeniser, declarative grammar engine, symbol capabilities and edit engine — it does not ship a separate parser:"
+      },
+      "repository": {
+        "owner": "aio-mcp",
+        "name": "codeintelligence-python",
+        "fullName": "aio-mcp/codeintelligence-python",
+        "url": "https://github.com/aio-mcp/codeintelligence-python",
+        "defaultBranch": "main",
+        "manifestPath": "aio.plugin.json",
+        "subdirectory": null,
+        "commitSha": "0c888cf89055201cca079b58ae2d0e56602951b0",
+        "updatedAt": "2026-12-23T15:40:58Z",
+        "archived": false,
+        "license": null,
+        "homepage": null
+      },
+      "installation": {
+        "command": "aio-mcp install github:aio-mcp/codeintelligence-python@0c888cf89055201cca079b58ae2d0e56602951b0 --grant --trust",
+        "source": "github:aio-mcp/codeintelligence-python",
+        "owner": "aio-mcp",
+        "repository": "codeintelligence-python",
+        "ref": "0c888cf89055201cca079b58ae2d0e56602951b0",
+        "refName": "main",
+        "manifestPath": "aio.plugin.json",
+        "subdirectory": null,
+        "flags": [
+          "--grant",
+          "--trust"
+        ],
+        "grantsPermissions": true,
+        "trustsSkills": true,
+        "notes": [
+          "Review the plugin manifest and source repository before installing.",
+          "--grant grants every permission declared in the manifest.",
+          "--trust marks the plugin and its skills as trusted."
+        ]
+      },
+      "categories": [
+        "software.python-engineering"
+      ],
+      "tags": [],
+      "skills": [
+        "python-api-design",
+        "python-architecture",
+        "python-async",
+        "python-build-and-ci",
+        "python-code-quality",
+        "python-collections-and-iterators",
+        "python-concurrency",
+        "python-dependency-management",
+        "python-dry",
+        "python-engineering",
+        "python-errors-and-resources",
+        "python-kiss",
+        "python-language-and-types",
+        "python-memory-management",
+        "python-performance",
+        "python-project-structure",
+        "python-security",
+        "python-solid",
+        "python-static-analysis",
+        "python-technical-debt",
+        "python-testing",
+        "python-yagni"
+      ],
+      "capabilities": [
+        "codeintelligence.python.diagnostics",
+        "codeintelligence.python.project.inspect"
+      ],
+      "tools": [],
+      "fileTypes": [],
+      "fileHandlers": [],
+      "enrichers": [],
+      "contextProviders": [],
+      "resources": [],
+      "dependencies": [
+        {
+          "id": "aio.code-intelligence",
+          "version": ">=1.1.0",
+          "optional": false
+        }
+      ],
+      "permissions": [
+        "FileSystemRead",
+        "ProcessExecution"
+      ]
+    },
+    {
+      "id": "aio.code-intelligence.rust",
+      "slug": "code-intelligence.rust",
+      "name": "AIO Code Intelligence — Rust",
+      "description": "Rust language support and engineering skills for AIO Code Intelligence: syntax rules, grammar, symbols, edits, Cargo project inspection, structured cargo-check diagnostics and focused Rust engineering guidance.",
+      "version": "1.0.0",
+      "publisher": "aio-plugins",
+      "sdkVersion": "1.0.0",
+      "entryAssembly": "AioMcp.Plugins.CodeIntelligence.Rust.dll",
+      "entryType": "AioMcp.Plugins.CodeIntelligence.Rust.RustPlugin",
+      "lastUpdated": "2026-12-23T17:57:23Z",
+      "docsUrl": "https://aio-mcp.github.io/codeintelligence-rust/",
+      "iconUrl": null,
+      "readme": {
+        "url": "https://raw.githubusercontent.com/aio-mcp/codeintelligence-rust/29ecfd761c91ae691cc7f7d3567a4b7642642378/README.md",
+        "excerpt": "AIO Code Intelligence — Rust is the Rust language module for the AIO Code Intelligence plugin. It implements the public AioMcp.Plugins.CodeIntelligence.Sdk contracts and plugs into the existing Code Intelligence tokeniser, declarative grammar engine, symbol capabilities and edit engine — it does not ship a separate parser:"
+      },
+      "repository": {
+        "owner": "aio-mcp",
+        "name": "codeintelligence-rust",
+        "fullName": "aio-mcp/codeintelligence-rust",
+        "url": "https://github.com/aio-mcp/codeintelligence-rust",
+        "defaultBranch": "main",
+        "manifestPath": "aio.plugin.json",
+        "subdirectory": null,
+        "commitSha": "29ecfd761c91ae691cc7f7d3567a4b7642642378",
+        "updatedAt": "2026-12-23T17:18:16Z",
+        "archived": false,
+        "license": null,
+        "homepage": null
+      },
+      "installation": {
+        "command": "aio-mcp install github:aio-mcp/codeintelligence-rust@29ecfd761c91ae691cc7f7d3567a4b7642642378 --grant --trust",
+        "source": "github:aio-mcp/codeintelligence-rust",
+        "owner": "aio-mcp",
+        "repository": "codeintelligence-rust",
+        "ref": "29ecfd761c91ae691cc7f7d3567a4b7642642378",
+        "refName": "main",
+        "manifestPath": "aio.plugin.json",
+        "subdirectory": null,
+        "flags": [
+          "--grant",
+          "--trust"
+        ],
+        "grantsPermissions": true,
+        "trustsSkills": true,
+        "notes": [
+          "Review the plugin manifest and source repository before installing.",
+          "--grant grants every permission declared in the manifest.",
+          "--trust marks the plugin and its skills as trusted."
+        ]
+      },
+      "categories": [
+        "software.rust-engineering"
+      ],
+      "tags": [],
+      "skills": [
+        "rust-api-design",
+        "rust-architecture",
+        "rust-async",
+        "rust-build-and-ci",
+        "rust-code-quality",
+        "rust-collections-and-iterators",
+        "rust-concurrency",
+        "rust-dependency-management",
+        "rust-dry",
+        "rust-engineering",
+        "rust-errors-and-resources",
+        "rust-kiss",
+        "rust-language-and-types",
+        "rust-memory-management",
+        "rust-performance",
+        "rust-project-structure",
+        "rust-security",
+        "rust-solid",
+        "rust-static-analysis",
+        "rust-technical-debt",
+        "rust-testing",
+        "rust-yagni"
+      ],
+      "capabilities": [
+        "codeintelligence.rust.diagnostics",
+        "codeintelligence.rust.project.inspect"
+      ],
+      "tools": [],
+      "fileTypes": [],
+      "fileHandlers": [],
+      "enrichers": [],
+      "contextProviders": [],
+      "resources": [],
+      "dependencies": [
+        {
+          "id": "aio.code-intelligence",
+          "version": ">=1.1.0",
+          "optional": false
+        }
+      ],
+      "permissions": [
+        "FileSystemRead",
+        "ProcessExecution"
+      ]
+    },
+    {
+      "id": "aio.code-intelligence.typescript",
+      "slug": "code-intelligence.typescript",
+      "name": "AIO Code Intelligence — TypeScript",
+      "description": "TypeScript/JavaScript language support and engineering skills for AIO Code Intelligence: syntax rules, declarative grammar including JSX/TSX, symbols, edits, project inspection, structured diagnostics, framework knowledge/skills/capabilities and focused TypeScript engineering guidance.",
+      "version": "1.1.0",
+      "publisher": "aio-plugins",
+      "sdkVersion": "1.0.0",
+      "entryAssembly": "AioMcp.Plugins.CodeIntelligence.TypeScript.dll",
+      "entryType": "AioMcp.Plugins.CodeIntelligence.TypeScript.TypeScriptPlugin",
+      "lastUpdated": "2026-12-23T18:36:09Z",
+      "docsUrl": "https://aio-mcp.github.io/codeintelligence-typescript/",
+      "iconUrl": null,
+      "readme": {
+        "url": "https://raw.githubusercontent.com/aio-mcp/codeintelligence-typescript/82f6a08d4d5e8a848aaba128581ada221bf7f069/README.md",
+        "excerpt": "AIO Code Intelligence — TypeScript is the TypeScript language module for the AIO Code Intelligence plugin. It implements the public AioMcp.Plugins.CodeIntelligence.Sdk contracts and plugs into the existing Code Intelligence tokeniser, declarative grammar engine, symbol capabilities and edit engine — it does not ship a separate parser:"
+      },
+      "repository": {
+        "owner": "aio-mcp",
+        "name": "codeintelligence-typescript",
+        "fullName": "aio-mcp/codeintelligence-typescript",
+        "url": "https://github.com/aio-mcp/codeintelligence-typescript",
+        "defaultBranch": "main",
+        "manifestPath": "aio.plugin.json",
+        "subdirectory": null,
+        "commitSha": "82f6a08d4d5e8a848aaba128581ada221bf7f069",
+        "updatedAt": "2026-12-23T01:38:15Z",
+        "archived": false,
+        "license": null,
+        "homepage": null
+      },
+      "installation": {
+        "command": "aio-mcp install github:aio-mcp/codeintelligence-typescript@82f6a08d4d5e8a848aaba128581ada221bf7f069 --grant --trust",
+        "source": "github:aio-mcp/codeintelligence-typescript",
+        "owner": "aio-mcp",
+        "repository": "codeintelligence-typescript",
+        "ref": "82f6a08d4d5e8a848aaba128581ada221bf7f069",
+        "refName": "main",
+        "manifestPath": "aio.plugin.json",
+        "subdirectory": null,
+        "flags": [
+          "--grant",
+          "--trust"
+        ],
+        "grantsPermissions": true,
+        "trustsSkills": true,
+        "notes": [
+          "Review the plugin manifest and source repository before installing.",
+          "--grant grants every permission declared in the manifest.",
+          "--trust marks the plugin and its skills as trusted."
+        ]
+      },
+      "categories": [
+        "software.angular-engineering",
+        "software.astro-engineering",
+        "software.ember-engineering",
+        "software.lit-engineering",
+        "software.nextjs-engineering",
+        "software.nuxt-engineering",
+        "software.preact-engineering",
+        "software.qwik-engineering",
+        "software.react-engineering",
+        "software.remix-engineering",
+        "software.solidjs-engineering",
+        "software.svelte-engineering",
+        "software.typescript-engineering",
+        "software.vue-engineering"
+      ],
+      "tags": [],
+      "skills": [
+        "angular-engineering",
+        "astro-engineering",
+        "ember-engineering",
+        "lit-engineering",
+        "nextjs-engineering",
+        "nuxt-engineering",
+        "preact-engineering",
+        "qwik-engineering",
+        "react-engineering",
+        "remix-engineering",
+        "solidjs-engineering",
+        "svelte-engineering",
+        "typescript-api-design",
+        "typescript-architecture",
+        "typescript-async",
+        "typescript-build-and-ci",
+        "typescript-code-quality",
+        "typescript-collections-and-iterators",
+        "typescript-concurrency",
+        "typescript-dry",
+        "typescript-engineering",
+        "typescript-errors-and-resources",
+        "typescript-kiss",
+        "typescript-language-and-types",
+        "typescript-memory-management",
+        "typescript-modules-and-dependencies",
+        "typescript-performance",
+        "typescript-project-structure",
+        "typescript-security",
+        "typescript-solid",
+        "typescript-static-analysis",
+        "typescript-technical-debt",
+        "typescript-testing",
+        "typescript-yagni",
+        "vue-engineering"
+      ],
+      "capabilities": [
+        "codeintelligence.angular.component.create",
+        "codeintelligence.astro.component.create",
+        "codeintelligence.ember.component.create",
+        "codeintelligence.lit.component.create",
+        "codeintelligence.nextjs.component.create",
+        "codeintelligence.nuxt.component.create",
+        "codeintelligence.preact.component.create",
+        "codeintelligence.qwik.component.create",
+        "codeintelligence.react.component.create",
+        "codeintelligence.remix.component.create",
+        "codeintelligence.solidjs.component.create",
+        "codeintelligence.svelte.component.create",
+        "codeintelligence.typescript.diagnostics",
+        "codeintelligence.typescript.project.inspect",
+        "codeintelligence.vue.component.create"
+      ],
+      "tools": [],
+      "fileTypes": [],
+      "fileHandlers": [],
+      "enrichers": [],
+      "contextProviders": [],
+      "resources": [],
+      "dependencies": [
+        {
+          "id": "aio.code-intelligence",
+          "version": ">=1.3.1",
+          "optional": false
+        }
+      ],
+      "permissions": [
+        "FileSystemRead",
+        "FileSystemWrite",
+        "ProcessExecution"
+      ]
+    },
+    {
+      "id": "aio.experience-intelligence",
+      "slug": "experience-intelligence",
+      "name": "AIO Experience Intelligence",
+      "description": "Experience Intelligence: comprehensive design knowledge and practical guidance for LLM-driven design work. Covers user experience, user interface design, visual design, colour theory, typography, layout, interaction design, keyboard interaction, accessibility (WCAG and WAI-ARIA), internationalisation, responsive design, design systems, UX research, motion, forms, data-heavy interfaces, Apple design philosophy, web, desktop, mobile, game UI and HUD design, plus AI-native and agentic interface design, content design and microcopy, information architecture, data visualisation, design validation/visual regression, trust and consent, and reusable design patterns and anti-patterns. A knowledge and skill package with no executable capabilities.",
+      "version": "1.0.0",
+      "publisher": "aio-plugins",
+      "sdkVersion": "1.0.0",
+      "entryAssembly": "AioMcp.Plugins.ExperienceIntelligence.dll",
+      "entryType": "AioMcp.Plugins.ExperienceIntelligence.ExperienceIntelligencePlugin",
+      "lastUpdated": "2026-12-23T22:55:21Z",
+      "docsUrl": null,
+      "iconUrl": null,
+      "readme": {
+        "url": "https://raw.githubusercontent.com/aio-mcp/experience-intelligence/5e68e71953c495ac1ce7f0da8f9461f25e10712b/README.md",
+        "excerpt": "Comprehensive design knowledge and practical guidance for LLM-driven design work. Experience Intelligence makes good design practice a default part of the engineering process: whenever an LLM undertakes design-related work, it loads the relevant skills, consults authoritative documentation, applies established design principles, considers accessibility and internationalisation, and produces interfaces appropriate to the target platform."
+      },
+      "repository": {
+        "owner": "aio-mcp",
+        "name": "experience-intelligence",
+        "fullName": "aio-mcp/experience-intelligence",
+        "url": "https://github.com/aio-mcp/experience-intelligence",
+        "defaultBranch": "main",
+        "manifestPath": "aio.plugin.json",
+        "subdirectory": null,
+        "commitSha": "5e68e71953c495ac1ce7f0da8f9461f25e10712b",
+        "updatedAt": "2026-12-23T22:52:37Z",
+        "archived": false,
+        "license": null,
+        "homepage": null
+      },
+      "installation": {
+        "command": "aio-mcp install github:aio-mcp/experience-intelligence@5e68e71953c495ac1ce7f0da8f9461f25e10712b --trust",
+        "source": "github:aio-mcp/experience-intelligence",
+        "owner": "aio-mcp",
+        "repository": "experience-intelligence",
+        "ref": "5e68e71953c495ac1ce7f0da8f9461f25e10712b",
+        "refName": "main",
+        "manifestPath": "aio.plugin.json",
+        "subdirectory": null,
+        "flags": [
+          "--trust"
+        ],
+        "grantsPermissions": false,
+        "trustsSkills": true,
+        "notes": [
+          "Review the plugin manifest and source repository before installing.",
+          "--trust marks the plugin and its skills as trusted."
+        ]
+      },
+      "categories": [
+        "design",
+        "design.ai",
+        "design.content",
+        "design.data",
+        "design.desktop",
+        "design.games",
+        "design.inclusion",
+        "design.mobile",
+        "design.patterns",
+        "design.research",
+        "design.validation",
+        "design.visual",
+        "design.web"
+      ],
+      "tags": [
+        "mcp",
+        "mcp-apps",
+        "mcp-tools",
+        "skills",
+        "skills-manager",
+        "ui-design",
+        "ui-design-tool",
+        "ui-designer"
+      ],
+      "skills": [
+        "accessibility",
+        "ai-native-interface-design",
+        "apple-design-philosophy",
+        "aria-and-semantic-html",
+        "colour-theory",
+        "content-design",
+        "data-heavy-interfaces",
+        "data-visualisation",
+        "design-anti-patterns",
+        "design-foundations",
+        "design-patterns",
+        "design-systems",
+        "design-validation",
+        "desktop-design",
+        "forms-and-data-entry",
+        "game-ui",
+        "hud-design",
+        "information-architecture",
+        "interaction-design",
+        "internationalisation",
+        "keyboard-interaction",
+        "mobile-design",
+        "motion-design",
+        "responsive-design",
+        "trust-and-consent-design",
+        "ux-research",
+        "visual-design",
+        "web-design"
+      ],
+      "capabilities": [],
+      "tools": [],
+      "fileTypes": [],
+      "fileHandlers": [],
+      "enrichers": [],
+      "contextProviders": [],
+      "resources": [],
+      "dependencies": [],
+      "permissions": []
+    },
+    {
+      "id": "aio.vcs-intelligence",
+      "slug": "vcs-intelligence",
+      "name": "AIO VCS Intelligence",
+      "description": "Version control intelligence for AIO MCP: deterministic Git repository inspection, branching, commits, diffs, review preparation, history, merge/rebase and conflict handling, safety-gated remote synchronisation, and engineering skills and procedures. Vendor platforms are provided by separate composable extensions (aio.vcs-intelligence.github, aio.vcs-intelligence.gitlab).",
+      "version": "1.0.0",
+      "publisher": "aio-plugins",
+      "sdkVersion": "1.0.0",
+      "entryAssembly": "AioMcp.Plugins.VcsIntelligence.dll",
+      "entryType": "AioMcp.Plugins.VcsIntelligence.VcsIntelligencePlugin",
+      "lastUpdated": "2026-12-23T20:16:57Z",
+      "docsUrl": null,
+      "iconUrl": null,
+      "readme": {
+        "url": "https://raw.githubusercontent.com/aio-mcp/vcs-intelligence/c9ac5c143f6fd76d9fb3e10a83a4c2f357f854e0/README.md",
+        "excerpt": "Professional version-control intelligence for AIO MCP: deterministic Git capabilities, opinionated engineering skills, reusable procedures, and composable vendor extensions for GitHub and GitLab. The goal is not to wrap raw Git commands. It is to give an LLM the knowledge and tools to manage repositories, follow established engineering practices, collaborate effectively and use the wider functionality of VCS platforms — while leaving code analysis and source changes to AIO Code Intelligence."
+      },
+      "repository": {
+        "owner": "aio-mcp",
+        "name": "vcs-intelligence",
+        "fullName": "aio-mcp/vcs-intelligence",
+        "url": "https://github.com/aio-mcp/vcs-intelligence",
+        "defaultBranch": "main",
+        "manifestPath": "aio.plugin.json",
+        "subdirectory": null,
+        "commitSha": "c9ac5c143f6fd76d9fb3e10a83a4c2f357f854e0",
+        "updatedAt": "2026-12-23T20:13:52Z",
+        "archived": false,
+        "license": null,
+        "homepage": null
+      },
+      "installation": {
+        "command": "aio-mcp install github:aio-mcp/vcs-intelligence@c9ac5c143f6fd76d9fb3e10a83a4c2f357f854e0 --grant --trust",
+        "source": "github:aio-mcp/vcs-intelligence",
+        "owner": "aio-mcp",
+        "repository": "vcs-intelligence",
+        "ref": "c9ac5c143f6fd76d9fb3e10a83a4c2f357f854e0",
+        "refName": "main",
+        "manifestPath": "aio.plugin.json",
+        "subdirectory": null,
+        "flags": [
+          "--grant",
+          "--trust"
+        ],
+        "grantsPermissions": true,
+        "trustsSkills": true,
+        "notes": [
+          "Review the plugin manifest and source repository before installing.",
+          "--grant grants every permission declared in the manifest.",
+          "--trust marks the plugin and its skills as trusted."
+        ]
+      },
+      "categories": [
+        "software.version-control",
+        "software.version-control.procedures"
+      ],
+      "tags": [
+        "git",
+        "github",
+        "gitlab",
+        "mcp",
+        "mcp-server",
+        "mcp-tools",
+        "vcs"
+      ],
+      "skills": [
+        "vcs-atomic-commits",
+        "vcs-branch-protection",
+        "vcs-branching-strategies",
+        "vcs-code-review",
+        "vcs-collaboration",
+        "vcs-commit-messages",
+        "vcs-conflict-resolution",
+        "vcs-engineering",
+        "vcs-feature-workflow",
+        "vcs-git-fundamentals",
+        "vcs-gitignore",
+        "vcs-merge-vs-rebase",
+        "vcs-procedure-create-commit",
+        "vcs-procedure-feature-branch",
+        "vcs-procedure-integrate-work",
+        "vcs-procedure-prepare-release",
+        "vcs-procedure-prepare-review",
+        "vcs-procedure-recover-git",
+        "vcs-procedure-resolve-conflicts",
+        "vcs-procedure-review-changes",
+        "vcs-procedure-start-task",
+        "vcs-procedure-sync-remote",
+        "vcs-pull-request-workflow",
+        "vcs-release-management",
+        "vcs-repository-hygiene",
+        "vcs-review-changes",
+        "vcs-safety-and-recovery",
+        "vcs-version-tagging"
+      ],
+      "capabilities": [
+        "vcs.branch.manage",
+        "vcs.changes.review",
+        "vcs.commit.create",
+        "vcs.commit.validate",
+        "vcs.conflicts.inspect",
+        "vcs.conflicts.resolve",
+        "vcs.diff.inspect",
+        "vcs.history.inspect",
+        "vcs.ignore.manage",
+        "vcs.integrate",
+        "vcs.remote.manage",
+        "vcs.repository.inspect",
+        "vcs.stash.manage",
+        "vcs.status.inspect",
+        "vcs.sync",
+        "vcs.tag.manage",
+        "vcs.workflow.start-feature"
+      ],
+      "tools": [],
+      "fileTypes": [],
+      "fileHandlers": [],
+      "enrichers": [],
+      "contextProviders": [
+        "vcs.repository.context"
+      ],
+      "resources": [],
+      "dependencies": [
+        {
+          "id": "aio.code-intelligence",
+          "version": ">=1.3.0",
+          "optional": true
+        }
+      ],
+      "permissions": [
+        "FileSystemRead",
+        "FileSystemWrite",
+        "GitRead",
+        "GitWrite",
+        "NetworkAccess",
+        "ProcessExecution"
+      ]
+    },
+    {
+      "id": "aio.vcs-intelligence.github",
+      "slug": "vcs-intelligence.github",
+      "name": "AIO VCS Intelligence — GitHub",
+      "description": "GitHub extension for AIO VCS Intelligence: repository management, branch protection, collaborators, pull requests, GitHub Actions, GitHub Pages, issues, releases, webhooks and security inspection. Depends on aio.vcs-intelligence for Git repository context and operations.",
+      "version": "1.0.0",
+      "publisher": "aio-plugins",
+      "sdkVersion": "1.0.0",
+      "entryAssembly": "AioMcp.Plugins.VcsIntelligence.GitHub.dll",
+      "entryType": "AioMcp.Plugins.VcsIntelligence.GitHub.GitHubPlugin",
+      "lastUpdated": "2026-12-23T20:16:57Z",
+      "docsUrl": null,
+      "iconUrl": null,
+      "readme": {
+        "url": "https://raw.githubusercontent.com/aio-mcp/vcs-intelligence/c9ac5c143f6fd76d9fb3e10a83a4c2f357f854e0/README.md",
+        "excerpt": "Professional version-control intelligence for AIO MCP: deterministic Git capabilities, opinionated engineering skills, reusable procedures, and composable vendor extensions for GitHub and GitLab. The goal is not to wrap raw Git commands. It is to give an LLM the knowledge and tools to manage repositories, follow established engineering practices, collaborate effectively and use the wider functionality of VCS platforms — while leaving code analysis and source changes to AIO Code Intelligence."
+      },
+      "repository": {
+        "owner": "aio-mcp",
+        "name": "vcs-intelligence",
+        "fullName": "aio-mcp/vcs-intelligence",
+        "url": "https://github.com/aio-mcp/vcs-intelligence",
+        "defaultBranch": "main",
+        "manifestPath": "extensions/github/aio.plugin.json",
+        "subdirectory": "extensions/github",
+        "commitSha": "c9ac5c143f6fd76d9fb3e10a83a4c2f357f854e0",
+        "updatedAt": "2026-12-23T20:13:52Z",
+        "archived": false,
+        "license": null,
+        "homepage": null
+      },
+      "installation": {
+        "command": "aio-mcp install github:aio-mcp/vcs-intelligence@c9ac5c143f6fd76d9fb3e10a83a4c2f357f854e0#extensions/github --grant --trust",
+        "source": "github:aio-mcp/vcs-intelligence",
+        "owner": "aio-mcp",
+        "repository": "vcs-intelligence",
+        "ref": "c9ac5c143f6fd76d9fb3e10a83a4c2f357f854e0",
+        "refName": "main",
+        "manifestPath": "extensions/github/aio.plugin.json",
+        "subdirectory": "extensions/github",
+        "flags": [
+          "--grant",
+          "--trust"
+        ],
+        "grantsPermissions": true,
+        "trustsSkills": true,
+        "notes": [
+          "Review the plugin manifest and source repository before installing.",
+          "The #extensions/github fragment selects this plugin inside the repository.",
+          "--grant grants every permission declared in the manifest.",
+          "--trust marks the plugin and its skills as trusted."
+        ]
+      },
+      "categories": [
+        "software.version-control.github"
+      ],
+      "tags": [
+        "git",
+        "github",
+        "gitlab",
+        "mcp",
+        "mcp-server",
+        "mcp-tools",
+        "vcs"
+      ],
+      "skills": [
+        "vcs-github-actions",
+        "vcs-github-issues-releases-security",
+        "vcs-github-pages",
+        "vcs-github-procedure-debug-actions",
+        "vcs-github-procedure-protect-branch",
+        "vcs-github-procedure-publish-change",
+        "vcs-github-procedure-setup-pages",
+        "vcs-github-pull-requests",
+        "vcs-github-repositories"
+      ],
+      "capabilities": [
+        "vcs.github.actions.inspect",
+        "vcs.github.actions.manage",
+        "vcs.github.auth.status",
+        "vcs.github.issue.manage",
+        "vcs.github.pages.configure",
+        "vcs.github.pages.inspect",
+        "vcs.github.pull-request.create",
+        "vcs.github.pull-request.inspect",
+        "vcs.github.pull-request.merge",
+        "vcs.github.pull-request.review",
+        "vcs.github.pull-request.update",
+        "vcs.github.release.manage",
+        "vcs.github.repository.inspect",
+        "vcs.github.repository.manage",
+        "vcs.github.security.inspect"
+      ],
+      "tools": [],
+      "fileTypes": [],
+      "fileHandlers": [],
+      "enrichers": [],
+      "contextProviders": [],
+      "resources": [],
+      "dependencies": [
+        {
+          "id": "aio.code-intelligence",
+          "version": ">=1.3.0",
+          "optional": true
+        },
+        {
+          "id": "aio.vcs-intelligence",
+          "version": ">=1.0.0",
+          "optional": false
+        }
+      ],
+      "permissions": [
+        "FileSystemRead",
+        "GitRead",
+        "GitWrite",
+        "NetworkAccess",
+        "ProcessExecution"
+      ]
+    },
+    {
+      "id": "aio.vcs-intelligence.gitlab",
+      "slug": "vcs-intelligence.gitlab",
+      "name": "AIO VCS Intelligence — GitLab",
+      "description": "GitLab extension for AIO VCS Intelligence: project management, protected branches, members, merge requests, CI/CD pipelines and lint, issues, releases and security inspection. Depends on aio.vcs-intelligence for Git repository context and operations.",
+      "version": "1.0.0",
+      "publisher": "aio-plugins",
+      "sdkVersion": "1.0.0",
+      "entryAssembly": "AioMcp.Plugins.VcsIntelligence.GitLab.dll",
+      "entryType": "AioMcp.Plugins.VcsIntelligence.GitLab.GitLabPlugin",
+      "lastUpdated": "2026-12-23T20:16:57Z",
+      "docsUrl": null,
+      "iconUrl": null,
+      "readme": {
+        "url": "https://raw.githubusercontent.com/aio-mcp/vcs-intelligence/c9ac5c143f6fd76d9fb3e10a83a4c2f357f854e0/README.md",
+        "excerpt": "Professional version-control intelligence for AIO MCP: deterministic Git capabilities, opinionated engineering skills, reusable procedures, and composable vendor extensions for GitHub and GitLab. The goal is not to wrap raw Git commands. It is to give an LLM the knowledge and tools to manage repositories, follow established engineering practices, collaborate effectively and use the wider functionality of VCS platforms — while leaving code analysis and source changes to AIO Code Intelligence."
+      },
+      "repository": {
+        "owner": "aio-mcp",
+        "name": "vcs-intelligence",
+        "fullName": "aio-mcp/vcs-intelligence",
+        "url": "https://github.com/aio-mcp/vcs-intelligence",
+        "defaultBranch": "main",
+        "manifestPath": "extensions/gitlab/aio.plugin.json",
+        "subdirectory": "extensions/gitlab",
+        "commitSha": "c9ac5c143f6fd76d9fb3e10a83a4c2f357f854e0",
+        "updatedAt": "2026-12-23T20:13:52Z",
+        "archived": false,
+        "license": null,
+        "homepage": null
+      },
+      "installation": {
+        "command": "aio-mcp install github:aio-mcp/vcs-intelligence@c9ac5c143f6fd76d9fb3e10a83a4c2f357f854e0#extensions/gitlab --grant --trust",
+        "source": "github:aio-mcp/vcs-intelligence",
+        "owner": "aio-mcp",
+        "repository": "vcs-intelligence",
+        "ref": "c9ac5c143f6fd76d9fb3e10a83a4c2f357f854e0",
+        "refName": "main",
+        "manifestPath": "extensions/gitlab/aio.plugin.json",
+        "subdirectory": "extensions/gitlab",
+        "flags": [
+          "--grant",
+          "--trust"
+        ],
+        "grantsPermissions": true,
+        "trustsSkills": true,
+        "notes": [
+          "Review the plugin manifest and source repository before installing.",
+          "The #extensions/gitlab fragment selects this plugin inside the repository.",
+          "--grant grants every permission declared in the manifest.",
+          "--trust marks the plugin and its skills as trusted."
+        ]
+      },
+      "categories": [
+        "software.version-control.gitlab"
+      ],
+      "tags": [
+        "git",
+        "github",
+        "gitlab",
+        "mcp",
+        "mcp-server",
+        "mcp-tools",
+        "vcs"
+      ],
+      "skills": [
+        "vcs-gitlab-ci-cd",
+        "vcs-gitlab-issues-releases",
+        "vcs-gitlab-merge-requests",
+        "vcs-gitlab-procedure-debug-pipeline",
+        "vcs-gitlab-procedure-protect-project",
+        "vcs-gitlab-procedure-publish-change",
+        "vcs-gitlab-procedure-setup-ci",
+        "vcs-gitlab-projects",
+        "vcs-gitlab-security"
+      ],
+      "capabilities": [
+        "vcs.gitlab.auth.status",
+        "vcs.gitlab.issue.manage",
+        "vcs.gitlab.merge-request.create",
+        "vcs.gitlab.merge-request.inspect",
+        "vcs.gitlab.merge-request.merge",
+        "vcs.gitlab.merge-request.review",
+        "vcs.gitlab.merge-request.update",
+        "vcs.gitlab.pipeline.inspect",
+        "vcs.gitlab.pipeline.manage",
+        "vcs.gitlab.project.inspect",
+        "vcs.gitlab.project.manage",
+        "vcs.gitlab.release.manage",
+        "vcs.gitlab.security.inspect"
+      ],
+      "tools": [],
+      "fileTypes": [],
+      "fileHandlers": [],
+      "enrichers": [],
+      "contextProviders": [],
+      "resources": [],
+      "dependencies": [
+        {
+          "id": "aio.code-intelligence",
+          "version": ">=1.3.0",
+          "optional": true
+        },
+        {
+          "id": "aio.vcs-intelligence",
+          "version": ">=1.0.0",
+          "optional": false
+        }
+      ],
+      "permissions": [
+        "FileSystemRead",
+        "GitRead",
+        "GitWrite",
+        "NetworkAccess",
+        "ProcessExecution"
+      ]
+    }
+  ]
+}

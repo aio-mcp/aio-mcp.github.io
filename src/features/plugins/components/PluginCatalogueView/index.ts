@@ -1,0 +1,1 @@
+export { PluginCatalogueView } from "./PluginCatalogueView";

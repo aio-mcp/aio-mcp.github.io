@@ -1,0 +1,92 @@
+name: Refresh catalogue and deploy to GitHub Pages
+
+on:
+  workflow_dispatch:
+
+# Default to no permissions; each job requests only what it needs.
+permissions: {}
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: Generate catalogue, validate and build site
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: read
+    steps:
+      - name: Check out website repository only
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install deterministic dependencies
+        run: npm ci
+
+      - name: Generate plugin catalogue from GitHub organisation
+        run: npm run catalogue:generate
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_ORG: aio-mcp
+
+      - name: Upload catalogue report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: catalogue-report
+          path: reports/catalogue-report.json
+          if-no-files-found: ignore
+          retention-days: 7
+
+      - name: Validate generated catalogue JSON
+        run: npm run catalogue:validate
+
+      - name: Validate plugin identifiers and generated routes
+        run: npm run routes:validate
+
+      - name: Type-check TypeScript
+        run: npm run typecheck
+
+      - name: Lint and check formatting
+        run: |
+          npm run lint
+          npm run format:check
+
+      - name: Run tests
+        run: npm test
+
+      - name: Build React application
+        run: npm run build
+
+      - name: Verify built GitHub Pages routes and assets
+        run: npm run build:verify
+
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+  deploy:
+    name: Deploy to GitHub Pages
+    runs-on: ubuntu-latest
+    needs: build
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    permissions:
+      pages: write
+      id-token: write
+    steps:
+      - name: Deploy Pages artifact
+        id: deployment
+        uses: actions/deploy-pages@v4
