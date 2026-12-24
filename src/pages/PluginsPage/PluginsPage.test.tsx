@@ -2,22 +2,21 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { MemoryRouter, Route, Routes } from "react-router-dom";
+import type { PluginCatalogue } from "@/domain/catalogue/contract";
 import { CatalogueProvider } from "@/features/catalogue/components/CatalogueProvider";
 import { TEST_CATALOGUE } from "../../../tests/fixtures/catalogue";
 import { PluginsPage } from "./PluginsPage";
 
-function jsonResponse(body: unknown, status = 200): Response {
-  return {
-    ok: status >= 200 && status < 300,
-    status,
-    json: async () => body,
-  } as Response;
-}
-
-function renderPage(initialEntry = "/plugins") {
+function renderPage(
+  options: {
+    readonly initialEntry?: string;
+    readonly loader?: () => Promise<PluginCatalogue>;
+  } = {},
+) {
+  const loader = options.loader ?? (() => Promise.resolve(TEST_CATALOGUE));
   return render(
-    <CatalogueProvider>
-      <MemoryRouter initialEntries={[initialEntry]}>
+    <CatalogueProvider loader={loader}>
+      <MemoryRouter initialEntries={[options.initialEntry ?? "/plugins"]}>
         <Routes>
           <Route path="/plugins" element={<PluginsPage />} />
           <Route path="/plugins/:slug" element={<h1>Plugin detail route</h1>} />
@@ -32,10 +31,10 @@ afterEach(() => {
 });
 
 describe("PluginsPage", () => {
-  it("loads generated JSON, searches and filters without any GitHub request", async () => {
+  it("loads the bundled catalogue with no runtime fetch, then searches and filters", async () => {
     const user = userEvent.setup();
-    const fetchMock = vi.fn().mockResolvedValue(jsonResponse(TEST_CATALOGUE));
-    vi.stubGlobal("fetch", fetchMock);
+    const fetchSpy = vi.fn();
+    vi.stubGlobal("fetch", fetchSpy);
 
     renderPage();
 
@@ -44,11 +43,7 @@ describe("PluginsPage", () => {
     const betaLink = screen.getByRole("link", { name: /View AIO Beta plugin details/i });
     expect(alphaLink).toBeInTheDocument();
     expect(betaLink).toBeInTheDocument();
-
-    expect(fetchMock).toHaveBeenCalledTimes(1);
-    const requestedUrl = String(fetchMock.mock.calls[0]?.[0]);
-    expect(requestedUrl).toBe("/data/plugins.json");
-    expect(requestedUrl).not.toContain("api.github.com");
+    expect(fetchSpy).not.toHaveBeenCalled();
 
     await user.type(screen.getByLabelText("Search plugins"), "accessibility");
     expect(screen.getByRole("link", { name: /View AIO Beta plugin details/i })).toBeInTheDocument();
@@ -72,7 +67,6 @@ describe("PluginsPage", () => {
 
   it("shows an empty state with a reset action for non-matching filters", async () => {
     const user = userEvent.setup();
-    vi.stubGlobal("fetch", vi.fn().mockResolvedValue(jsonResponse(TEST_CATALOGUE)));
     renderPage();
 
     await screen.findByRole("link", { name: /View AIO Alpha plugin details/i });
@@ -89,20 +83,19 @@ describe("PluginsPage", () => {
 
   it("shows an accessible error state and recovers on retry", async () => {
     const user = userEvent.setup();
-    const fetchMock = vi
-      .fn()
-      .mockRejectedValueOnce(new TypeError("network down"))
-      .mockResolvedValueOnce(jsonResponse(TEST_CATALOGUE));
-    vi.stubGlobal("fetch", fetchMock);
+    const loader = vi
+      .fn<() => Promise<PluginCatalogue>>()
+      .mockRejectedValueOnce(new Error("Catalogue unavailable for test"))
+      .mockResolvedValueOnce(TEST_CATALOGUE);
 
-    renderPage();
+    renderPage({ loader });
 
-    expect(await screen.findByRole("alert")).toHaveTextContent(/catalogue could not be loaded/i);
+    expect(await screen.findByRole("alert")).toHaveTextContent("Catalogue unavailable for test");
     await user.click(screen.getByRole("button", { name: /try again/i }));
 
     expect(
       await screen.findByRole("link", { name: /View AIO Alpha plugin details/i }),
     ).toBeInTheDocument();
-    expect(fetchMock).toHaveBeenCalledTimes(2);
+    expect(loader).toHaveBeenCalledTimes(2);
   });
 });

@@ -2,15 +2,14 @@
   "name": "aio-repo-website",
   "version": "1.0.0",
   "private": true,
-  "description": "Organisation website for AIO-MCP: automated plugin catalogue, installation guides and documentation.",
+  "description": "AIO MCP organisation website: esbuild-bundled React app, automated plugin catalogue, installation guides and documentation.",
   "type": "module",
   "engines": {
     "node": ">=22"
   },
   "scripts": {
-    "dev": "vite",
-    "build": "npm run typecheck && vite build",
-    "preview": "vite preview",
+    "dev": "tsx scripts/dev-site.ts",
+    "build": "tsx scripts/build-site.ts",
     "typecheck": "tsc --noEmit",
     "lint": "eslint .",
     "format": "prettier --write .",
@@ -21,6 +20,7 @@
     "catalogue:validate": "tsx scripts/validate-catalogue.ts",
     "routes:validate": "tsx scripts/validate-routes.ts",
     "build:verify": "tsx scripts/verify-build.ts",
+    "pages:stage": "tsx scripts/stage-pages.ts",
     "check": "npm run catalogue:validate && npm run routes:validate && npm run typecheck && npm run lint && npm run format:check && npm run test && npm run build && npm run build:verify"
   },
   "keywords": [
@@ -51,7 +51,7 @@
     "@types/node": "^26.6.12",
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
-    "@vitejs/plugin-react": "^6.4.0",
+    "esbuild": "^0.28.2",
     "eslint": "^9.39.5",
     "eslint-config-prettier": "^10.2.0",
     "eslint-plugin-jsx-a11y": "^6.10.2",
@@ -63,7 +63,6 @@
     "tsx": "^4.23.16",
     "typescript": "^6.0.3",
     "typescript-eslint": "^8.77.0",
-    "vite": "^8.4.5",
     "vitest": "^5.1.2"
   }
 }

@@ -2,7 +2,7 @@
 
 The public website for the [AIO-MCP](https://github.com/aio-mcp) organisation, deployed to **https://aio-mcp.github.io/**.
 
-Built with **React 19 + TypeScript + Vite + react-router-dom**. The plugin catalogue is regenerated automatically from the `aio-mcp` GitHub organisation by an executable script — no manual catalogue entries and no per-plugin React pages.
+Built with **React 19 + TypeScript + react-router-dom**, bundled and minified with **esbuild** into a single `dist/app.js` and `dist/app.css`. The root `index.html` references those built files directly. The plugin catalogue is regenerated automatically from the `aio-mcp` GitHub organisation by an executable script — no manual catalogue entries and no per-plugin React pages.
 
 ## Architecture
 
@@ -10,9 +10,10 @@ Built with **React 19 + TypeScript + Vite + react-router-dom**. The plugin catal
 | ------------------- | ------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Catalogue generator | `scripts/catalogue/`                 | Discovers repositories via GitHub REST API, fetches only required files, validates manifests, derives install commands, writes `public/data/plugins.json` and `reports/catalogue-report.json`. Never clones repositories.       |
 | Shared contract     | `src/domain/catalogue/`              | Catalogue types, deterministic slug derivation, runtime validation, pure search/filter/sort queries and permission descriptions.                                                                                                |
-| React frontend      | `src/`                               | Loads only the generated `data/plugins.json` relative to the deployment base; renders home, searchable catalogue, shared plugin detail pages, install modal, hierarchical docs and 404 fallback. Never calls GitHub at runtime. |
+| Static build        | `scripts/build-site.ts`              | Uses **esbuild** to bundle `src/index.tsx`, React, CSS Modules, fonts, docs Markdown and the generated catalogue JSON into minified `dist/app.js` + `dist/app.css`, then writes root `404.html` and static plugin route pages.  |
+| React frontend      | `src/`                               | Consumes the catalogue JSON bundled by esbuild at build time; renders home, searchable catalogue, shared plugin detail pages, install modal, hierarchical docs and 404 fallback. Never calls GitHub or fetches JSON at runtime. |
 | Documentation       | `src/features/docs/`                 | Independent local Markdown guides, navigation tree and rendering. Not generated from the plugin catalogue.                                                                                                                      |
-| GitHub Actions      | `.github/workflows/deploy-pages.yml` | Manual `workflow_dispatch` job: generate → validate JSON → validate identifiers/routes → typecheck/lint/tests → build → verify static routes → deploy Pages.                                                                    |
+| GitHub Actions      | `.github/workflows/deploy-pages.yml` | Manual `workflow_dispatch` job: generate → validate JSON → validate identifiers/routes → typecheck/lint/tests → esbuild bundle → verify → stage complete static root → deploy Pages.                                            |
 
 ## Quick start
 
@@ -21,10 +22,34 @@ Requires Node.js 22 or newer.
 ```bash
 npm install
 npm run catalogue:generate   # optional GITHUB_TOKEN/GH_TOKEN raises API limits
-npm run dev                  # http://localhost:5173/
+npm run dev                  # http://127.0.0.1:5173/ (esbuild watch + static server)
+npm run build                # esbuild -> dist/app.js + dist/app.css (minified)
 ```
 
-The repository includes a generated `public/data/plugins.json` snapshot for immediate local development. Refresh it before building if plugin repositories have changed.
+The repository includes a generated `public/data/plugins.json` snapshot and the built static output for immediate use. Refresh and rebuild before publishing if plugin repositories have changed.
+
+## Static build with esbuild
+
+`npm run build` runs `scripts/build-site.ts`, which:
+
+- validates `public/data/plugins.json`;
+- bundles `src/index.tsx` and every dependency — React, React Router, CSS Modules, fonts, docs Markdown and the generated catalogue JSON — with esbuild (`bundle: true`, `splitting: false`, `format: "iife"`, `minify: true`);
+- writes exactly one JS file and one CSS file at the root of `dist/`:
+  - `dist/app.js` — minified application bundle with catalogue data inlined
+  - `dist/app.css` — minified stylesheet (font assets emitted under `dist/assets/`)
+- copies the root `index.html` to `404.html` and to `plugins/<slug>/index.html` for every generated plugin.
+
+The root `index.html` points directly at the built assets:
+
+```html
+<link rel="stylesheet" href="/dist/app.css" />
+...
+<script defer src="/dist/app.js"></script>
+```
+
+It also references `/favicon.svg`. There is no runtime catalogue fetch: esbuild inlines `public/data/plugins.json` into `dist/app.js`, and no source `.tsx` path appears in the HTML.
+
+`esbuild` is a direct dev dependency in `package.json`, and the committed `dist/app.js`, `dist/app.css`, `404.html` and `plugins/<slug>/index.html` files allow branch-based GitHub Pages to serve the compiled site immediately. The deploy workflow rebuilds and stages the same static root for GitHub Actions Pages deployment.
 
 ## Catalogue generation
 
@@ -65,7 +90,7 @@ README logo references are kept only when the referenced blob exists in the repo
 
 ### Generated catalogue shape
 
-`public/data/plugins.json` contains `schemaVersion`, `generatedAt`, `source` metadata and a slug-sorted `plugins` array. Each plugin includes manifest identity (`id`, `slug`, `name`, `description`, `version`, `publisher`, `sdkVersion`, `entryAssembly`, `entryType`), repository snapshot details, `installation`, `categories`, `tags`, `skills`, `capabilities`, `tools`, `fileTypes`, `fileHandlers`, `enrichers`, `contextProviders`, `resources`, `dependencies`, `permissions`, `docsUrl`, `iconUrl` and a `readme` summary. Missing optional metadata uses `null` or empty arrays — nothing is invented.
+`public/data/plugins.json` contains `schemaVersion`, `generatedAt`, `source` metadata and a slug-sorted `plugins` array. Each plugin includes manifest identity (`id`, `slug`, `name`, `description`, `version`, `publisher`, `sdkVersion`, `entryAssembly`, `entryType`), repository snapshot details, `installation`, `categories`, `tags`, `skills`, `capabilities`, `tools`, `fileTypes`, `fileHandlers`, `enrichers`, `contextProviders`, `resources`, `dependencies`, `permissions`, `docsUrl`, `iconUrl` and a `readme` summary. Missing optional metadata uses `null` or empty arrays — nothing is invented. This JSON remains the single source of truth and is bundled into `dist/app.js` by esbuild at build time.
 
 ## Frontend routes
 
@@ -88,22 +113,25 @@ The workflow is `.github/workflows/deploy-pages.yml` and is triggered manually w
 2. Run `npm run catalogue:generate` with `GITHUB_TOKEN` scoped to that step only.
 3. Upload `reports/catalogue-report.json` as an artifact (even on failure).
 4. Validate the generated catalogue JSON, plugin identifiers and routes.
-5. Run typecheck, lint, formatting check, tests and the production build.
-6. Verify `dist/404.html`, `dist/plugins/<slug>/index.html`, copied JSON and root-relative assets.
-7. Configure Pages and upload the artifact in the build job (`contents: read`, `pages: read`).
-8. Deploy in a separate job that alone receives `pages: write` and `id-token: write`.
+5. Run typecheck, lint, formatting check and tests.
+6. Run `npm run build` (esbuild → minified `dist/app.js` + `dist/app.css`, root `404.html` and static plugin route pages) and `npm run build:verify`.
+7. Run `npm run pages:stage` to collect `index.html`, `404.html`, `favicon.svg`, `.nojekyll`, `plugins/` and `dist/` into `.pages-artifact/`.
+8. Configure Pages, upload `.pages-artifact/` (`contents: read`, `pages: read`), then deploy in a separate job that alone receives `pages: write` and `id-token: write`.
 
-The workflow has `permissions: {}` at the top level, no repository tokens are passed into Vite build variables, and any failed generation or validation stops before deployment.
+The workflow has `permissions: {}` at the top level, no repository tokens are passed into build variables, and any failed generation or validation stops before deployment.
+
+GitHub Pages must use **Source: GitHub Actions** for workflow deployments. The built static files are also committed at the repository root, so legacy branch Pages (`main` / root) serves the same compiled site even without the workflow; the esbuild build runs in both paths.
 
 **One-time repository setting:** in GitHub, open **Settings → Pages** and set **Source** to **GitHub Actions**. Then run **Actions → Refresh catalogue and deploy to GitHub Pages → Run workflow**. No `CNAME` is used because the site is served from `https://aio-mcp.github.io/`.
 
 ### Base path and fallback
 
-- Vite `base` is `/`; built HTML references root-relative `/assets/...` files, which resolve correctly at `https://aio-mcp.github.io/` and from nested fallback routes.
-- Fonts are bundled from `@fontsource-variable` packages into hashed `/assets/` files. No development-machine paths are used.
-- A small Vite build plugin (`scripts/build/github-pages-plugin.ts`) copies the final `index.html` to `dist/404.html` and to `dist/plugins/<slug>/index.html` for every plugin in the generated catalogue.
-- Known plugin URLs get static entry files; any other deep link, including documentation guides on refresh, is served `404.html`, where the SPA boots and React Router renders the correct page or the styled 404 view.
-- `public/.nojekyll` is included so GitHub Pages serves all generated assets.
+- Root `index.html` references root-relative `/dist/app.js` and `/dist/app.css`, which resolve correctly at `https://aio-mcp.github.io/` and from nested fallback routes.
+- `scripts/build-site.ts` uses esbuild with `minify: true` and `splitting: false`; it produces one JS file and one CSS file at the root of `dist/`.
+- Fonts from `@fontsource-variable` packages are emitted as hashed files under `dist/assets/` and referenced by relative URLs from `dist/app.css`.
+- The build script copies the exact root `index.html` to root `404.html` and to `plugins/<slug>/index.html` for every plugin in the generated catalogue.
+- Known plugin URLs get static entry files; any other deep link, including documentation guides on refresh, is served `404.html`, where React Router renders the correct page or the styled 404 view.
+- `.nojekyll` at the repository root keeps GitHub Pages from processing the static build through Jekyll.
 
 ## Adding, updating or removing a plugin
 
@@ -116,25 +144,33 @@ No manual JSON edits, React pages or workflow changes are required.
 
 ## Scripts
 
-| Command                                 | Description                                                                            |
-| --------------------------------------- | -------------------------------------------------------------------------------------- |
-| `npm run dev`                           | Start the Vite development server.                                                     |
-| `npm run catalogue:generate`            | Regenerate `public/data/plugins.json` and `reports/catalogue-report.json` from GitHub. |
-| `npm run catalogue:validate`            | Validate generated JSON against the shared contract, including deterministic ordering. |
-| `npm run routes:validate`               | Validate plugin identifiers, derived slugs, unique routes and pinned install commands. |
-| `npm run typecheck`                     | `tsc --noEmit` with strict compiler options.                                           |
-| `npm run lint` / `npm run format:check` | ESLint and Prettier checks.                                                            |
-| `npm test`                              | Vitest unit, generator, validator and React Testing Library tests.                     |
-| `npm run build`                         | Typecheck and produce `dist/` with `404.html` and static plugin route entries.         |
-| `npm run build:verify`                  | Verify built fallback, plugin page files, catalogue copy and root-relative assets.     |
-| `npm run check`                         | Run validation, typecheck, lint, format check, tests, build and build verification.    |
+| Command                                 | Description                                                                                           |
+| --------------------------------------- | ----------------------------------------------------------------------------------------------------- |
+| `npm run dev`                           | Start the esbuild watch build and local static dev server on `http://127.0.0.1:5173/`.                |
+| `npm run catalogue:generate`            | Regenerate `public/data/plugins.json` and `reports/catalogue-report.json` from GitHub.                |
+| `npm run catalogue:validate`            | Validate generated JSON against the shared contract, including deterministic ordering.                |
+| `npm run routes:validate`               | Validate plugin identifiers, derived slugs, unique routes and pinned install commands.                |
+| `npm run typecheck`                     | `tsc --noEmit` with strict compiler options.                                                          |
+| `npm run lint` / `npm run format:check` | ESLint and Prettier checks.                                                                           |
+| `npm test`                              | Vitest unit, generator, validator and React Testing Library tests.                                    |
+| `npm run build`                         | Run esbuild: `src/index.tsx` → minified `dist/app.js` + `dist/app.css`, plus root 404/plugin pages.   |
+| `npm run build:verify`                  | Verify single JS/CSS bundle, root index references, bundled catalogue JSON, CSS assets and fallbacks. |
+| `npm run pages:stage`                   | Copy the deployable static root site into `.pages-artifact/` for the Pages workflow artifact upload.  |
+| `npm run check`                         | Run validation, typecheck, lint, format check, tests, esbuild build and build verification.           |
 
 ## Project structure
 
 ```text
+dist/                         # committed esbuild output: app.js, app.css, assets/ fonts
+plugins/<slug>/index.html     # generated static plugin route entries (copies of index.html)
+404.html                      # SPA fallback copy of index.html
+favicon.svg, .nojekyll        # root static assets for branch-based Pages
+index.html                    # references /dist/app.css and /dist/app.js
 scripts/
   catalogue/                  # modular generator: config, GitHub client, tree, manifest, README, installation, builder, publish
-  build/github-pages-plugin.ts
+  build-site.ts               # esbuild bundle (minified dist/app.js + dist/app.css) + static route HTML
+  dev-site.ts                 # esbuild watch + local static server
+  stage-pages.ts              # stages root static site into .pages-artifact/
   generate-catalogue.ts
   validate-catalogue.ts
   validate-routes.ts
@@ -142,12 +178,13 @@ scripts/
 src/
   index.tsx                   # entry point (fonts, global styles, App)
   App.tsx                     # thin provider + router + route table
+  types/assets.d.ts           # CSS module, CSS and Markdown module declarations for TypeScript
   components/
     ui/<Name>/                # shared primitives; colocated .module.css and index.ts
     layout/<Name>/            # header, footer, shared layout
     ScrollToTop/
   features/
-    catalogue/                # API boundary, context, provider, loading/error components, hook
+    catalogue/                # API boundary (bundled JSON), context, provider, loading/error components, hook
     plugins/
       components/<Name>/      # plugin cards, filters, detail sections, install modal (colocated styles/tests)
       hooks/usePluginFilters.ts
@@ -156,7 +193,7 @@ src/
       featured-plugins.ts
     docs/
       components/<Name>/      # sidebar, article renderer, ToC, pager
-      content/*.md            # independent documentation guides
+      content/*.md            # independent documentation guides imported at build time by esbuild
       docs-content.ts, docs-navigation.ts, markdown-headings.ts
   pages/
     HomePage/ PluginsPage/ PluginDetailPage/ DocsPage/ NotFoundPage/

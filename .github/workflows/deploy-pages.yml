@@ -62,11 +62,14 @@ jobs:
       - name: Run tests
         run: npm test
 
-      - name: Build React application
+      - name: Build React application with esbuild
         run: npm run build
 
-      - name: Verify built GitHub Pages routes and assets
+      - name: Verify esbuild bundle and static GitHub Pages routes
         run: npm run build:verify
+
+      - name: Stage complete static site for GitHub Pages
+        run: npm run pages:stage
 
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
@@ -74,7 +77,7 @@ jobs:
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: dist
+          path: .pages-artifact
 
   deploy:
     name: Deploy to GitHub Pages

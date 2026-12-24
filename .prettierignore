@@ -2,6 +2,10 @@ node_modules
 dist
 coverage
 reports
+.pages-artifact
+.dev-dist
+404.html
+plugins
 package-lock.json
 public/data
 .agents

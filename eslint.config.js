@@ -8,7 +8,17 @@ import tseslint from "typescript-eslint";
 
 export default tseslint.config(
   {
-    ignores: ["dist", "node_modules", "coverage", "reports", "public/data", "public/404.html"],
+    ignores: [
+      "dist",
+      "node_modules",
+      "coverage",
+      "reports",
+      "public/data",
+      "404.html",
+      "plugins",
+      ".pages-artifact",
+      ".dev-dist",
+    ],
   },
   js.configs.recommended,
   ...tseslint.configs.recommended,
@@ -52,7 +62,7 @@ export default tseslint.config(
     },
   },
   {
-    files: ["scripts/**/*.ts", "vite.config.ts", "vitest.config.ts"],
+    files: ["scripts/**/*.ts", "vitest.config.ts"],
     rules: {
       "no-console": "off",
     },

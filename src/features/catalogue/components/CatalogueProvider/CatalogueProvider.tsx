@@ -1,12 +1,18 @@
 import { useCallback, useEffect, useMemo, useState, type PropsWithChildren } from "react";
+import type { PluginCatalogue } from "@/domain/catalogue/contract";
 import { loadCatalogue } from "../../api";
 import { CatalogueContext, type CatalogueState } from "../../catalogue-context";
 
+/** Props for the catalogue provider; loader can be overridden in tests. */
+export interface CatalogueProviderProps extends PropsWithChildren {
+  readonly loader?: () => Promise<PluginCatalogue>;
+}
+
 /**
- * Fetches the generated catalogue once per page load and shares it with the
+ * Loads the generated catalogue once per page load and shares it with the
  * component tree. A retry increments a request key to restart the effect.
  */
-export function CatalogueProvider({ children }: PropsWithChildren) {
+export function CatalogueProvider({ children, loader = loadCatalogue }: CatalogueProviderProps) {
   const [state, setState] = useState<CatalogueState>({ status: "loading" });
   const [requestKey, setRequestKey] = useState(0);
 
@@ -16,16 +22,14 @@ export function CatalogueProvider({ children }: PropsWithChildren) {
   }, []);
 
   useEffect(() => {
-    const controller = new AbortController();
     let active = true;
 
-    loadCatalogue(controller.signal)
+    loader()
       .then((catalogue) => {
         if (active) setState({ status: "ready", catalogue });
       })
       .catch((error: unknown) => {
         if (!active) return;
-        if (error instanceof DOMException && error.name === "AbortError") return;
         setState({
           status: "error",
           message:
@@ -35,9 +39,8 @@ export function CatalogueProvider({ children }: PropsWithChildren) {
 
     return () => {
       active = false;
-      controller.abort();
     };
-  }, [requestKey]);
+  }, [loader, requestKey]);
 
   const value = useMemo(() => ({ state, retry }), [state, retry]);
 
