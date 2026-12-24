@@ -68,7 +68,7 @@ export const DOCS_NAVIGATION: readonly DocsNavGroup[] = [
   },
   {
     id: "plugin-development",
-    title: "Plugin development",
+    title: "SDK & plugin development",
     items: [
       {
         id: "plugin-manifest",

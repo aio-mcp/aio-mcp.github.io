@@ -6,6 +6,7 @@ import { formatDate } from "@/lib/format";
 import { Button, buttonClassName } from "@/components/ui/Button";
 import { GitHubIcon } from "@/components/ui/GitHubIcon";
 import { PluginMark } from "@/components/ui/PluginMark";
+import { getPluginBenefit } from "../../plugin-summary";
 import styles from "./PluginDetailHero.module.css";
 
 /** Props for the plugin detail header. */
@@ -46,7 +47,7 @@ export function PluginDetailHero({ plugin, onInstall }: PluginDetailHeroProps) {
                 {plugin.repository.archived && <span className={styles.archived}>Archived</span>}
               </div>
               <h1 className={styles.title}>{plugin.name}</h1>
-              <p className={styles.description}>{plugin.description}</p>
+              <p className={styles.description}>{getPluginBenefit(plugin)}</p>
 
               <div className={styles.metaRow}>
                 <span>Published by {plugin.publisher}</span>

@@ -7,6 +7,7 @@ import { FeatureGrid } from "@/features/home/components/FeatureGrid";
 import { FeaturedPlugins } from "@/features/home/components/FeaturedPlugins";
 import { HomeHero } from "@/features/home/components/HomeHero";
 import { HomeStats } from "@/features/home/components/HomeStats";
+import { OrchestrationFlow } from "@/features/home/components/OrchestrationFlow";
 import { UseCases } from "@/features/home/components/UseCases";
 import styles from "./HomePage.module.css";
 
@@ -33,6 +34,8 @@ export function HomePage() {
           <CatalogueError message={state.message} onRetry={retry} />
         </div>
       )}
+
+      <OrchestrationFlow />
 
       <UseCases />
 

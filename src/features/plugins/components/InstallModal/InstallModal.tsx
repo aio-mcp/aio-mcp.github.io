@@ -1,6 +1,6 @@
 import { useEffect, useId, useRef, type RefObject } from "react";
 import { createPortal } from "react-dom";
-import { ArrowUpRight, ShieldCheck, TriangleAlert, X } from "lucide-react";
+import { ArrowUpRight, ShieldCheck, Terminal, TriangleAlert, X } from "lucide-react";
 import { Link } from "react-router-dom";
 import type { CataloguePlugin } from "@/domain/catalogue/contract";
 import { describePermission } from "@/domain/catalogue/permissions";
@@ -129,6 +129,24 @@ export function InstallModal({ plugin, onClose }: InstallModalProps) {
             <code>{shortSha}</code> from <code>{plugin.repository.fullName}</code> for a
             reproducible install.
           </p>
+
+          <section className={styles.terminalHelp} aria-labelledby={`${titleId}-terminal-help`}>
+            <h3 id={`${titleId}-terminal-help`} className={styles.helpTitle}>
+              <Terminal size={16} aria-hidden="true" />
+              New to the terminal?
+            </h3>
+            <p className={styles.helpText}>
+              A terminal is the text-based window where you type commands — called{" "}
+              <strong>Terminal</strong> on macOS, <strong>PowerShell</strong> on Windows, or
+              available inside code editors such as VS Code and Cursor. Copy the command below,
+              paste it into the terminal and press Enter. If <code>aio-mcp</code> is not installed
+              yet, follow the{" "}
+              <Link className={styles.inlineLink} to="/docs/install" onClick={onClose}>
+                installation guide
+              </Link>{" "}
+              first.
+            </p>
+          </section>
 
           <CodeBlock code={installation.command} label="terminal" copyLabel="Copy command" />
 

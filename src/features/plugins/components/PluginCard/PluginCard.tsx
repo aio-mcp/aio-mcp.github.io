@@ -4,6 +4,7 @@ import type { CataloguePlugin } from "@/domain/catalogue/contract";
 import { formatCategoryLabel } from "@/domain/catalogue/queries";
 import { pluginRoutePath } from "@/domain/catalogue/slug";
 import { PluginMark } from "@/components/ui/PluginMark";
+import { getPluginBenefit } from "../../plugin-summary";
 import styles from "./PluginCard.module.css";
 
 const GENERIC_TOPIC_TAGS = new Set([
@@ -58,7 +59,7 @@ export function PluginCard({ plugin }: { readonly plugin: CataloguePlugin }) {
           </span>
         </div>
 
-        <p className={styles.description}>{plugin.description}</p>
+        <p className={styles.description}>{getPluginBenefit(plugin)}</p>
 
         {tags.length > 0 && (
           <div className={styles.tagRow} aria-label="Tags">

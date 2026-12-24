@@ -24,6 +24,10 @@ describe("InstallModal", () => {
     expect(screen.getByText(/Permissions requested \(2\)/i)).toBeInTheDocument();
     expect(screen.getByText("FileSystemRead")).toBeInTheDocument();
     expect(screen.getByText("ProcessExecution")).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: /new to the terminal\?/i })).toBeInTheDocument();
+    expect(
+      screen.getByRole("region", { name: /new to the terminal\?/i }),
+    ).toHaveTextContent(/paste it into the terminal and press Enter/i);
     expect(screen.getByText(/Review before you trust/i)).toBeInTheDocument();
     expect(document.body).toHaveClass("modal-open");
   });

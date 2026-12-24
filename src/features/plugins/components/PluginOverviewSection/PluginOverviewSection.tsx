@@ -9,6 +9,13 @@ export function PluginOverviewSection({ plugin }: { readonly plugin: CataloguePl
     <PluginPanel title="Overview" headingId="plugin-overview-heading" icon={<BookOpen size={18} />}>
       <p className={styles.paragraph}>{plugin.readme?.excerpt ?? plugin.description}</p>
 
+      <details className={styles.manifestDetails}>
+        <summary className={styles.manifestSummary}>
+          Technical description from the plugin manifest
+        </summary>
+        <p className={styles.manifestText}>{plugin.description}</p>
+      </details>
+
       <div className={styles.readmeNote}>
         {plugin.readme ? (
           <>
